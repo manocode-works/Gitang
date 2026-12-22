@@ -433,7 +433,7 @@ extension ContentView {
     }
 
     private func renameBranch(_ oldName: String) {
-        guard let newName = promptName("Rename Branch", placeholder: oldName),
+        guard let newName = promptName("Rename Branch", currentName: oldName),
               newName != oldName else { return }
         model.perform(["branch", "-m", oldName, newName], onSuccess: {
             if model.selectedSection == "branch:\(oldName)" {
@@ -522,15 +522,18 @@ extension ContentView {
         return (remote, target)
     }
 
-    private func promptName(_ title: String, placeholder: String) -> String? {
+    private func promptName(_ title: String, placeholder: String? = nil, currentName: String? = nil) -> String? {
         let alert = NSAlert()
         alert.messageText = title
-        alert.informativeText = "Enter a name for this Git ref."
-        alert.addButton(withTitle: "Create")
+        alert.informativeText = currentName == nil ? "Enter a name for this Git ref." : "Enter a new branch name."
+        alert.addButton(withTitle: currentName == nil ? "Create" : "Rename")
         alert.addButton(withTitle: "Cancel")
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 300, height: 24))
         field.placeholderString = placeholder
+        field.stringValue = currentName ?? ""
         alert.accessoryView = field
+        alert.window.initialFirstResponder = field
+        if currentName != nil { field.selectText(nil) }
         guard alert.runModal() == .alertFirstButtonReturn else { return nil }
         let name = field.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
         return name.isEmpty ? nil : name
