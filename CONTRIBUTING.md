@@ -10,7 +10,7 @@ Gitang is a macOS-only Git client under active development. Bug reports and focu
 
 ## Build and test
 
-The current build script targets Apple Silicon and macOS 14 or later. Install Xcode or Apple's Command Line Tools with Swift, and Git. From the repository root:
+Gitang builds for the current architecture on Intel and Apple Silicon Macs running macOS 14 or later. Install Xcode or Apple's Command Line Tools with Swift, and Git. From the repository root:
 
 ```sh
 ./build-app.sh
@@ -30,7 +30,7 @@ The checks create disposable repositories. Test destructive Git behavior only in
 4. In the separate `manocode-works/homebrew-tap` repository, set the URL and SHA-256 in `Formula/gitang.rb` to match the uploaded asset. Publish the formula once the asset is accessible.
 5. On a clean Mac, run `brew install manocode-works/tap/gitang`, `brew test manocode-works/tap/gitang`, and `gitang`.
 
-Homebrew runs `./build-app.sh --homebrew` for an optimized local build. The optional `--release` mode produces a prebuilt ZIP for separate distribution.
+Homebrew runs `./build-app.sh --homebrew` for an optimized local build. The optional `--release` mode produces a universal ZIP with both arm64 and x86_64 executables. Verify both architectures with `lipo -archs Gitang.app/Contents/MacOS/Gitang` after extracting the ZIP.
 
 ## Pull requests
 

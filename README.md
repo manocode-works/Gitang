@@ -10,7 +10,7 @@ Gitang is a free, source-available Git client for macOS. Review changes, stage f
 
 ## Install
 
-Gitang requires **an Apple Silicon Mac running macOS 14 or later** and Git. Press **⌘O** to open an existing repository. Gitang uses your Mac’s Git configuration and credentials.
+Gitang requires **an Intel or Apple Silicon Mac running macOS 14 or later** and Git. Press **⌘O** to open an existing repository. Gitang uses your Mac’s Git configuration and credentials.
 
 ### Install with Homebrew
 
